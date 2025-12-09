@@ -64,9 +64,9 @@ class GameController:
     def winner(self):
         if not self.__p1.is_alive() and not self.__p2.is_alive():
             self.__view.show_winner("Pareggio")
-        elif not self.__p1.is_alive():
-            self.__view.show_winner(self.__p2.name)
-        elif not self.__p2.is_alive():
+        elif self.__p1.is_alive() and not self.__p2.is_alive():
             self.__view.show_winner(self.__p1.name)
+        elif self.__p2.is_alive() and not self.__p1.is_alive():
+            self.__view.show_winner(self.__p2.name)
 
 
